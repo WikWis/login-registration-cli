@@ -38,9 +38,6 @@ Projekt jest podzielony na kilka warstw:
 
 ### 👤 `user`
 * `User` — model użytkownika
-
-Jasne — można to trochę uporządkować i lepiej oddać strukturę + sens projektu. Twoja wersja jest OK, ale jest trochę „płaska”. Poniżej masz czytelniejszą i bardziej „repozytoryjną” wersję 👇
-
 ---
 
 ### 🔐 `password` — obsługa haszowania
