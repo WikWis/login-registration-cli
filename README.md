@@ -1,88 +1,62 @@
-# 🔐 LoginRegistrationCLI
-Prosta aplikacja w Javie pokazująca różne sposoby przechowywania haseł użytkowników:
-* bez hashowania ❌
-* hash MD5
-* hash MD5 + salt
-* hash MD5 + salt + pepper 🔒
+# 🔐 Login & Registration CLI
 
-## 🧠 Cel projektu
-Projekt pokazuje, jak różne techniki zabezpieczania haseł wpływają na bezpieczeństwo aplikacji.
-Możesz łatwo porównać:
-* jak wygląda zapisane hasło
-* czy logowanie działa poprawnie dla każdej strategii
----
+A simple command-line application built with Java to demonstrate different approaches to password storage. It allows users to register, log in, and compare four password storage strategies.
 
-## ⚙️ Jak działa aplikacja
-1. Użytkownik podaje:
-    * nazwę użytkownika
-    * hasło
-2. Dane są zapisywane **równolegle w 4 wariantach**:
-    * bez zabezpieczeń
-    * MD5
-    * MD5 + salt
-    * MD5 + salt + pepper
-3. Program wyświetla zapisanych użytkowników
-4. Następnie użytkownik próbuje się zalogować
-5. Wynik logowania jest pokazany dla każdej metody
----
+## ✨ Technologies
 
-## 🧩 Architektura
-Projekt jest podzielony na kilka warstw:
+- `Java 21`
+- `Password4j`
 
-### 🔑 `services`
-* `UserService` — logika rejestracji i logowania
-* używa wzorca **Builder**
+## 🚀 Features
 
-### 🗄️ `repositories`
-* `UserRepository` — przechowywanie użytkowników (in-memory)
+- Interactive user registration and login
+- Four password storage strategies:
+  - Plaintext
+  - MD5
+  - MD5 with salt
+  - MD5 with salt and pepper
+- Random salt generation
+- Comparison of stored password representations
+- Authentication result for each strategy
+- Implementation of the Strategy and Builder design patterns
 
-### 👤 `user`
-* `User` — model użytkownika
----
+## 📍 The Process
 
-### 🔐 `password` — obsługa haszowania
+I created this game as part of a university laboratory assignment. The main goal of the assignment was to create an application to understand different approaches to password storage, mainly the role of hashing, salt, and pepper in user authentication.
 
-Moduł odpowiedzialny za generowanie i zabezpieczanie haseł użytkowników.
-Został zaprojektowany w oparciu o wzorzec **Strategy**, co pozwala łatwo podmieniać algorytmy.
+I chose to accomplish this task using two design patterns: **Strategy** and **Builder**.
 
-#### 🧩 `hash` — strategie haszowania
-Interfejs:
-* `HashStrategy` — definiuje sposób haszowania hasła
-Implementacje:
-* `NoHash` — brak haszowania
-* `MD5Hash` — podstawowy hash MD5
-* `MD5SaltHash` — MD5 z użyciem *salt*
-* `MD5SaltPepperHash` — MD5 z *salt* i *pepper* (najbezpieczniejsza opcja w projekcie)
----
+I created a `HashStrategy` interface that defines how passwords hashed. Each approach is implemented as a separate class: `NoHash`, `MD5Hash`, `MD5SaltHash` and `MD5SaltPepperHash`.
 
-#### 🧂 `salt` — generowanie soli
-Interfejs:
-* `SaltGenerator` — odpowiada za generowanie wartości *salt*
-Implementacje:
-* `NoSaltGenerator` — brak soli
-* `RandomSaltGenerator` — losowa sól dla każdego użytkownika
----
+I separated salt generation and pepper management into two additional interfaces, `SaltGenerator` and `PepperProvider`. This allows different implementations to be used independently of the password hashing strategy.
 
-#### `pepper`
-Interfejs:
-* `PepperProvider` — dostarcza wartość *pepper*
-Implementacje:
-* `NoPepperProvider` — brak pieprzu
-* `StaticPepperProvider` — stała wartość pieprzu dla aplikacji
----
+The `UserService` is responsible for registration and authentication. The `UserService` objects are initalized using the **Builder design pattern**. It simplifies configuration of different instances using different `UserRepository`, `HashStrategy`, `SaltGenerator` and `PepperProvider`
 
-### 💻 `cli`
-* `UserConsoleInput` — pobieranie danych z konsoli
----
+This approach allowed me to separate responsibilities, easily compare different password storage methods and introduce new implementations without modifying the existing authentication logic.
 
-## 🧱 Wzorce projektowe
-W projekcie wykorzystano:
-* **Strategy Pattern** — różne algorytmy hashowania
-* **Builder Pattern** — konfiguracja `UserService`
-* **Separation of Concerns** — podział na warstwy
----
+### 🔑 Password Storage Strategies
 
-## ⚠️ Ważne informacje
-* MD5 jest **niebezpieczny w realnych aplikacjach**
-* projekt ma charakter **edukacyjny**
----
+| Strategy | Hashing Algorithm | Salt | Pepper |
+| --- | --- | --- | --- |
+| `NoHash` | None | ❌ | ❌ |
+| `MD5Hash` | MD5 | ❌ | ❌ |
+| `MD5SaltHash` | MD5 | ✅ | ❌ |
+| `MD5SaltPepperHash` | MD5 | ✅ | ✅ |
+
+## 🚦 Running the Project
+
+```bash
+# Clone project (alternatively you can download ZIP)
+git clone https://github.com/WikWis/login-registration-cli.git
+cd login-registration-cli
+
+# Build project
+mvn clean package
+
+# Run project
+java -jar target/registration-0.0.1.jar
+```
+
+## 🎞️ Preview
+
+![](./img/preview.png)
